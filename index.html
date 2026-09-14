@@ -198,7 +198,27 @@
         .col-6 { flex: 1 1 100%; }
         header.major h2 { font-size: 1.8em; }
     }
+/* Toggle Content Styles */
+    .extra-content {
+        display: none; 
+        margin-top: 1em;
+        padding-top: 1em;
+        border-top: 1px dashed #cbd5e1;
+        color: var(--text-dark);
+    }
 
+    .toggle-btn {
+        display: inline-block;
+        margin-top: 0.5em;
+        color: var(--accent-blue);
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+        text-decoration: underline;
+    }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -222,29 +242,58 @@
 					your business.</h2>
 				</header>
 
-				<div class="box alt container">
-					<section class="feature left">
-						<a href="#" class="image icon solid fa-envelope"><img src="images/pic01.jpg" alt="Email Security" /></a>
-						<div class="content">
-							<h3>Email Security & Identity Protection</h3>
-							<p>Stop hackers from spoofing your domain and stealing your clients' trust. We implement strict DMARC, SPF, and DKIM protocols to ensure your business communications are mathematically bulletproof and safe from phishing.</p>
-						</div>
-					</section>
-					<section class="feature right">
-						<a href="#" class="image icon solid fa-cloud"><img src="images/pic02.jpg" alt="Cloud Infrastructure" /></a>
-						<div class="content">
-							<h3>Cloud Infrastructure Management</h3>
-							<p>Migrate away from unstable, aging physical servers. We architect, deploy, and manage highly available, remote-ready cloud environments on Azure, AWS, and GCP tailored specifically to your daily operational needs.</p>
-						</div>
-					</section>
-					<section class="feature left">
-						<a href="#" class="image icon solid fa-lock"><img src="images/pic03.jpg" alt="Cybersecurity" /></a>
-						<div class="content">
-							<h3>SSCP-Certified Cyber Defense</h3>
-							<p>Backed by industry-leading Systems Security Certified Practitioner (SSCP) credentials, we lock down your network, encrypt sensitive client data, and ensure your business infrastructure meets strict modern compliance standards.</p>
-						</div>
-					</section>
-				</div>
+				
+					<div class="box alt container">
+    
+    <!-- Feature 1: Email Security (Left) -->
+    <section class="feature left">
+        <a href="javascript:void(0);" class="image icon solid fa-envelope" onclick="toggleContent('email-extra', this)"><img src="images/pic01.jpg" alt="Email Security" /></a>
+        <div class="content">
+            <h3>Email Security & Identity Protection</h3>
+            <p>Stop hackers from spoofing your domain and stealing your clients' trust. We implement strict DMARC, SPF, and DKIM protocols to ensure your business communications are mathematically bulletproof and safe from phishing.</p>
+            
+            <!-- Hidden extra content -->
+            <div id="email-extra" class="extra-content">
+                <p><strong>The Deep Dive:</strong> Most small businesses have misconfigured DNS records that cause their legitimate invoices and communications to land in spam folders. We conduct a complete audit of your domain, align your cryptographic keys, and enforce a strict policy that automatically blocks impersonation attempts before they reach an inbox.</p>
+            </div>
+            
+            <a href="javascript:void(0);" class="toggle-btn" onclick="toggleContent('email-extra', this)">See more...</a>
+        </div>
+    </section>
+
+    <!-- Feature 2: Cloud Infrastructure (Right) -->
+    <section class="feature right">
+        <a href="javascript:void(0);" class="image icon solid fa-cloud" onclick="toggleContent('cloud-extra', this)"><img src="images/pic02.jpg" alt="Cloud Infrastructure" /></a>
+        <div class="content">
+            <h3>Cloud Infrastructure Management</h3>
+            <p>Migrate away from unstable, aging physical servers. We architect, deploy, and manage highly available, remote-ready cloud environments on Azure tailored specifically to your daily operational needs.</p>
+            
+            <!-- Hidden extra content -->
+            <div id="cloud-extra" class="extra-content">
+                <p><strong>The Deep Dive:</strong> We specialize in migrating legacy on-premise workloads into highly optimized Windows 11 Multi-session environments using Azure Virtual Desktop (AVD). By leveraging automated PowerShell maintenance and scalable compute, we eliminate the need for expensive local server hardware while giving your team seamless, fast remote access to heavy applications like QuickBooks and ProFile.</p>
+            </div>
+            
+            <a href="javascript:void(0);" class="toggle-btn" onclick="toggleContent('cloud-extra', this)">See more...</a>
+        </div>
+    </section>
+
+    <!-- Feature 3: Cybersecurity (Left) -->
+    <section class="feature left">
+        <a href="javascript:void(0);" class="image icon solid fa-lock" onclick="toggleContent('sscp-extra', this)"><img src="images/pic03.jpg" alt="Cybersecurity" /></a>
+        <div class="content">
+            <h3>SSCP-Certified Cyber Defense</h3>
+            <p>Backed by industry-leading Systems Security Certified Practitioner (SSCP) credentials, we lock down your network, encrypt sensitive client data, and ensure your business infrastructure meets strict modern compliance standards.</p>
+            
+            <!-- Hidden extra content -->
+            <div id="sscp-extra" class="extra-content">
+                <p><strong>The Deep Dive:</strong> We move your business beyond basic antivirus into true Zero-Trust architecture. We secure your Microsoft 365 and Entra ID environments by enforcing strict Multi-Factor Authentication (MFA) and granular Conditional Access policies. For secure resource access, we bypass slow, legacy third-party VPNs and deploy high-speed native Azure Point-to-Site VPNs, keeping your data heavily guarded but instantly accessible to authorized staff.</p>
+            </div>
+            
+            <a href="javascript:void(0);" class="toggle-btn" onclick="toggleContent('sscp-extra', this)">See more...</a>
+        </div>
+    </section>
+
+</div>
 
 				<footer class="major container medium">
 					<h3>Real-World Impact: Secure Accounting</h3>
@@ -296,6 +345,20 @@
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
-
+<!-- Add this right before </body> -->
+    <script>
+        function toggleContent(id, element) {
+            var content = document.getElementById(id);
+            var button = element.tagName === 'A' && element.classList.contains('toggle-btn') ? element : element.nextElementSibling.querySelector('.toggle-btn');
+            
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                if(button) button.innerHTML = "See more...";
+            } else {
+                content.style.display = "block";
+                if(button) button.innerHTML = "See less";
+            }
+        }
+    </script>
 	</body>
 </html>
